@@ -1,23 +1,146 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#075985"><meta name="description" content="سامانه یکپارچه مدیریت گسترش شبکه بهداشت و درمان"><link rel="manifest" href="manifest.json"><title>سینا | مدیریت گسترش شبکه</title>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b5d55">
+<title>سینا | مدیریت یکپارچه گسترش شبکه</title>
+<link rel="manifest" href="manifest.json">
 <style>
-:root{--p:#075985;--p2:#0e7490;--bg:#f1f5f9;--card:#fff;--ink:#172554;--muted:#64748b;--line:#dbe4ee;--good:#15803d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1e293b;font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.8}.top{background:linear-gradient(120deg,#0c4a6e,#0891b2);color:white;padding:18px 20px}.top h1{margin:0;font-size:23px}.top p{margin:2px 0 0;font-size:13px;opacity:.9}.wrap{max-width:1180px;margin:auto;padding:16px}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.tabs button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:12px;padding:9px 13px;color:var(--ink);cursor:pointer}.tabs button.active{background:var(--p);color:white;border-color:var(--p)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 2px 8px #0f172a08}.metric{font-size:27px;font-weight:bold;color:var(--p)}h2{font-size:19px;margin:0 0 12px;color:var(--ink)}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.btn{border:0;border-radius:10px;background:var(--p);color:white;padding:9px 14px;cursor:pointer;font:inherit}.btn.alt{background:#e0f2fe;color:#075985}.btn.danger{background:#fee2e2;color:#991b1b}input,select,textarea{font:inherit;padding:9px;border:1px solid var(--line);border-radius:9px;background:white;max-width:100%}input,textarea{width:100%}label{display:block;font-size:13px;color:#475569;margin:7px 0 3px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:right}th{background:#f8fafc}.tablewrap{overflow:auto}.hide{display:none}.notice{background:#ecfeff;border:1px solid #a5f3fc;border-radius:12px;padding:12px;margin:10px 0}.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}.pill{display:inline-block;background:#e0f2fe;color:#075985;border-radius:30px;padding:2px 9px;font-size:12px}
-</style></head><body><header class="top"><h1>سینا | سامانه یکپارچه مدیریت گسترش شبکه</h1><p>مدیریت داده‌ها، پایش ظرفیت و پشتیبانی تصمیم در شبکه بهداشت و درمان</p></header><main class="wrap"><nav class="tabs" id="tabs"></nav><section id="view"></section><div class="footer">نسخه آزمایشی قابل توسعه · تهیه‌کننده: حجت‌الله قنبریان</div></main>
+:root{--green:#0b5d55;--green2:#14796d;--bg:#f3f6f5;--card:#fff;--ink:#172b29;--muted:#60716e;--line:#dce6e3;--orange:#b96816;--red:#a53a35}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Vazirmatn",sans-serif;line-height:1.75}
+header{background:linear-gradient(120deg,#084d48,#168477);color:white;padding:18px 16px 14px;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #163c3622}
+header h1{font-size:20px;margin:0}header p{font-size:12px;margin:3px 0 0;opacity:.9}
+.wrap{max-width:1100px;margin:auto;padding:14px}
+.nav{display:flex;gap:7px;overflow:auto;padding:8px 0 12px;scrollbar-width:thin}
+.nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:9px 13px;font:inherit;font-size:13px}
+.nav button.active{background:var(--green);color:white;border-color:var(--green)}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin:0 0 13px;box-shadow:0 2px 8px #183d3508}
+h2{font-size:18px;margin:0 0 10px;color:var(--green)}h3{font-size:15px;margin:0 0 9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 4px}
+input,select,textarea{width:100%;border:1px solid #cbd9d5;border-radius:9px;padding:10px;background:#fff;font:inherit;font-size:14px;color:var(--ink);min-width:0}
+textarea{min-height:78px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button.primary,button.secondary,button.danger{border:0;border-radius:10px;padding:10px 15px;font:inherit;font-size:13px;cursor:pointer}
+.primary{background:var(--green);color:#fff}.secondary{background:#e8f1ef;color:var(--green)}.danger{background:#fae9e7;color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}
+.stat{background:#f0f7f5;border:1px solid #dcebe7;border-radius:12px;padding:12px}
+.stat b{font-size:23px;display:block;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:right;vertical-align:top}th{background:#f0f6f4}
+.tablewrap{overflow:auto}
+.note{background:#fff8e9;border-right:4px solid #d99b35;padding:10px 12px;border-radius:8px;font-size:12px;color:#684a1b}
+.good{background:#edf7f1;border-right:4px solid #3d9870;padding:10px 12px;border-radius:8px;font-size:12px}
+.small{font-size:11px;color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:12px}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;background:#fff}
+.item strong{color:var(--green)}.item .small{display:block}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:800px){.layout{display:grid;grid-template-columns:220px 1fr;gap:14px}.nav{display:flex;flex-direction:column;position:sticky;top:115px;align-self:start}.nav button{text-align:right}.wrap{padding:18px}}
+</style>
+</head>
+<body>
+<header><h1>سینا | مدیریت یکپارچه گسترش شبکه</h1><p>سامانه کمکی برنامه‌ریزی، ثبت اطلاعات، محاسبه و پایش شبکه بهداشت و درمان</p></header>
+<div class="wrap layout">
+<nav class="nav" id="nav">
+<button class="active" data-tab="dashboard">داشبورد</button>
+<button data-tab="population">جمعیت و مناطق</button>
+<button data-tab="units">واحدهای بهداشتی</button>
+<button data-tab="staff">نیروی انسانی</button>
+<button data-tab="expansion">طرح‌های گسترش</button>
+<button data-tab="teams">تیم‌های سلامت</button>
+<button data-tab="referral">نظام ارجاع</button>
+<button data-tab="finance">اعتبارات و مالی</button>
+<button data-tab="indicators">شاخص‌ها و پایش</button>
+<button data-tab="regulations">بانک مقررات</button>
+<button data-tab="reports">گزارش و پشتیبان</button>
+<button data-tab="help">راهنما</button>
+</nav>
+<main>
+<section class="panel active" id="dashboard">
+<div class="card"><h2>داشبورد مدیریتی</h2><p class="small">نمای کلی اطلاعات ثبت‌شده در همین مرورگر</p><div class="stats" id="stats"></div></div>
+<div class="card"><h3>نمای مدیریتی</h3><div id="dashDetails" class="small">برای مشاهده آمار، اطلاعات هر بخش را ثبت کنید.</div></div>
+<div class="note">اطلاعات این نسخه روی همین دستگاه و مرورگر ذخیره می‌شود. برای استفاده چندکاربره و پایگاه داده مرکزی، به سرور و سامانه احراز هویت نیاز است. اطلاعات محرمانه یا هویتی بیماران را در این نسخه وارد نکنید.</div>
+</section>
+<section class="panel" id="population"><div class="card"><h2>جمعیت و مناطق</h2><form data-key="sina_population" data-title="منطقه">
+<div class="grid">
+<div><label>شهرستان / بخش</label><input name="area" required></div><div><label>نوع منطقه</label><select name="type"><option>شهری</option><option>روستایی</option><option>حاشیه شهر</option><option>عشایری</option></select></div>
+<div><label>نام شهر / روستا</label><input name="place"></div><div><label>جمعیت</label><input name="population" type="number" min="0"></div>
+<div><label>تعداد خانوار</label><input name="households" type="number" min="0"></div><div><label>فاصله تا مرکز ارائه خدمت (کیلومتر)</label><input name="distance" type="number" min="0" step=".1"></div>
+<div><label>وضعیت دسترسی</label><select name="access"><option>مناسب</option><option>متوسط</option><option>دشوار</option><option>فصلی / محدود</option></select></div><div><label>سال آمار</label><input name="year" type="number" placeholder="۱۴۰۵"></div>
+</div><div><label>توضیحات</label><textarea name="notes"></textarea></div><div class="actions"><button class="primary">ثبت منطقه</button></div></form></div><div class="card"><h3>فهرست مناطق ثبت‌شده</h3><div id="list-population"></div></div></section>
+<section class="panel" id="units"><div class="card"><h2>واحدهای بهداشتی و درمانی</h2><form data-key="sina_units" data-title="واحد">
+<div class="grid">
+<div><label>نام واحد</label><input name="name" required></div><div><label>نوع واحد</label><select name="type"><option>خانه بهداشت</option><option>پایگاه سلامت</option><option>مرکز خدمات جامع سلامت شهری</option><option>مرکز خدمات جامع سلامت روستایی</option><option>مرکز شبانه‌روزی</option><option>پست / واحد دیگر</option></select></div>
+<div><label>منطقه تحت پوشش</label><input name="area"></div><div><label>جمعیت تحت پوشش</label><input name="population" type="number" min="0"></div>
+<div><label>ظرفیت / تعداد اتاق یا فضای خدمت</label><input name="capacity" type="number" min="0"></div><div><label>وضعیت ساختمان</label><select name="building"><option>مناسب</option><option>نیازمند تعمیر</option><option>نامناسب</option><option>استیجاری</option><option>در حال احداث</option></select></div>
+<div><label>وضعیت فعالیت</label><select name="status"><option>فعال</option><option>غیرفعال</option><option>در حال راه‌اندازی</option><option>نیازمند توسعه</option></select></div><div><label>تاریخ بهره‌برداری</label><input name="date" placeholder="۱۴۰۰/۰۱/۰۱"></div>
+</div><div><label>توضیحات</label><textarea name="notes"></textarea></div><div class="actions"><button class="primary">ثبت واحد</button></div></form></div><div class="card"><h3>فهرست واحدها</h3><div id="list-units"></div></div></section>
+<section class="panel" id="staff"><div class="card"><h2>نیروی انسانی و محاسبه‌گر نیاز</h2><form data-key="sina_staff" data-title="نیروی انسانی">
+<div class="grid">
+<div><label>واحد محل خدمت</label><input name="unit" required></div><div><label>عنوان شغل</label><input name="job" required></div><div><label>رشته / گروه</label><input name="field"></div>
+<div><label>پست مصوب</label><input name="approved" type="number" min="0" step=".1"></div><div><label>نیروی موجود</label><input name="present" type="number" min="0" step=".1"></div><div><label>جمعیت تحت پوشش</label><input name="population" type="number" min="0"></div>
+<div><label>مبنای جمعیتی برای یک نیروی تمام‌وقت</label><input name="basis" type="number" min="1"></div><div><label>مبنای قانونی / سند</label><input name="standard" placeholder="نام سند، ماده، جدول یا صفحه"></div>
+</div><div><label>توضیحات</label><textarea name="notes"></textarea></div><div class="actions"><button class="primary">ثبت اطلاعات نیرو</button></div></form></div>
+<div class="card"><h3>محاسبه‌گر برآورد اولیه نیرو</h3><div class="grid"><div><label>جمعیت تحت پوشش</label><input id="calcPop" type="number" min="0" value="0"></div><div><label>جمعیت به ازای یک نیروی مورد نیاز (طبق ضابطه معتبر)</label><input id="calcBasis" type="number" min="1" value="1000"></div><div><label>نیروی موجود</label><input id="calcPresent" type="number" min="0" value="0"></div></div><div class="actions"><button class="secondary" id="calculate">محاسبه برآورد</button></div><div id="calcResult" class="good">نتیجه محاسبه پس از ورود داده نمایش داده می‌شود.</div><p class="note">این محاسبه صرفاً نسبت جمعیتی ساده و برآورد اولیه است؛ استاندارد رسمی هر نوع واحد و شغل ممکن است بر اساس نوع خدمت، ساعات کار، شیفت، بار کاری، پراکندگی جمعیت و جداول مصوب متفاوت باشد. عدد مبنا را فقط پس از تطبیق با سند رسمی وارد کنید.</p></div><div class="card"><h3>فهرست نیروی انسانی</h3><div id="list-staff"></div></div></section>
+<section class="panel" id="expansion"><div class="card"><h2>طرح‌ها و برنامه‌های گسترش</h2><form data-key="sina_expansion" data-title="طرح گسترش"><div class="grid">
+<div><label>عنوان طرح</label><input name="title" required></div><div><label>نوع طرح</label><select name="type"><option>احداث</option><option>توسعه</option><option>تبدیل / ارتقا</option><option>تجهیز</option><option>تأمین نیرو</option><option>اصلاح محدوده پوشش</option></select></div>
+<div><label>منطقه</label><input name="area"></div><div><label>نیاز / مسئله</label><input name="need"></div><div><label>اولویت</label><select name="priority"><option>زیاد</option><option>متوسط</option><option>کم</option></select></div><div><label>مرحله</label><select name="stage"><option>پیشنهادی</option><option>در حال بررسی</option><option>تصویب‌شده</option><option>در حال اجرا</option><option>متوقف</option><option>بهره‌برداری‌شده</option></select></div>
+<div><label>برآورد اعتبار</label><input name="budget" type="number" min="0"></div><div><label>درصد پیشرفت</label><input name="progress" type="number" min="0" max="100"></div><div><label>مهلت / سال هدف</label><input name="deadline"></div>
+</div><div><label>توضیحات</label><textarea name="notes"></textarea></div><div class="actions"><button class="primary">ثبت طرح</button></div></form></div><div class="card"><h3>فهرست طرح‌ها</h3><div id="list-expansion"></div></div></section>
+<section class="panel" id="teams"><div class="card"><h2>تیم‌های سلامت</h2><form data-key="sina_teams" data-title="تیم سلامت"><div class="grid">
+<div><label>نام / نوع تیم</label><input name="name" required></div><div><label>واحد محل استقرار</label><input name="unit"></div><div><label>اعضای تیم و ترکیب نیرو</label><input name="members"></div><div><label>جمعیت پوشش</label><input name="population" type="number" min="0"></div><div><label>خانوار پوشش</label><input name="households" type="number" min="0"></div><div><label>درصد پوشش</label><input name="coverage" type="number" min="0" max="100"></div><div><label>شیفت / ساعات فعالیت</label><input name="shift"></div><div><label>وضعیت</label><select name="status"><option>فعال</option><option>ناقص</option><option>نیازمند تقویت</option><option>غیرفعال</option></select></div>
+</div><div><label>توضیحات</label><textarea name="notes"></textarea></div><div class="actions"><button class="primary">ثبت تیم</button></div></form></div><div class="card"><h3>فهرست تیم‌ها</h3><div id="list-teams"></div></div></section>
+<section class="panel" id="referral"><div class="card"><h2>نظام ارجاع</h2><form data-key="sina_referral" data-title="ارجاع"><div class="grid">
+<div><label>واحد مبدأ</label><input name="origin" required></div><div><label>مرکز / واحد مقصد</label><input name="destination"></div><div><label>نوع خدمت / علت ارجاع</label><input name="service"></div><div><label>تعداد ارجاع در دوره</label><input name="count" type="number" min="0"></div><div><label>دوره گزارش</label><input name="period" placeholder="ماه / فصل / سال"></div><div><label>وضعیت بازخورد</label><select name="feedback"><option>دریافت شده</option><option>دریافت نشده</option><option>در انتظار</option></select></div><div><label>پیگیری</label><select name="follow"><option>انجام شده</option><option>انجام نشده</option><option>در جریان</option></select></div><div><label>مانع اصلی</label><input name="barrier"></div>
+</div><div><label>توضیحات</label><textarea name="notes"></textarea></div><div class="actions"><button class="primary">ثبت ارجاع</button></div></form></div><div class="card"><h3>فهرست ارجاعات</h3><div id="list-referral"></div></div></section>
+<section class="panel" id="finance"><div class="card"><h2>اعتبارات و اطلاعات مالی</h2><form data-key="sina_finance" data-title="ردیف مالی"><div class="grid">
+<div><label>عنوان برنامه / فعالیت</label><input name="program" required></div><div><label>منبع اعتبار</label><input name="source"></div><div><label>سال مالی</label><input name="year"></div><div><label>اعتبار مصوب</label><input name="approved" type="number" min="0"></div><div><label>اعتبار تخصیص‌یافته</label><input name="allocated" type="number" min="0"></div><div><label>هزینه‌کرد</label><input name="spent" type="number" min="0"></div><div><label>تعهد</label><input name="committed" type="number" min="0"></div><div><label>وضعیت</label><select name="status"><option>در جریان</option><option>تکمیل</option><option>متوقف</option></select></div>
+</div><div><label>توضیحات</label><textarea name="notes"></textarea></div><div class="actions"><button class="primary">ثبت ردیف مالی</button></div></form></div><div class="card"><h3>خلاصه مالی ثبت‌شده</h3><div id="financeSummary"></div><div id="list-finance"></div></div></section>
+<section class="panel" id="indicators"><div class="card"><h2>شاخص‌ها و پایش</h2><form data-key="sina_indicators" data-title="شاخص"><div class="grid">
+<div><label>عنوان شاخص</label><input name="title" required></div><div><label>تعریف / فرمول</label><input name="definition"></div><div><label>واحد اندازه‌گیری</label><input name="unit"></div><div><label>مقدار هدف</label><input name="target" type="number" step=".01"></div><div><label>عملکرد</label><input name="actual" type="number" step=".01"></div><div><label>دوره</label><input name="period"></div><div><label>منبع داده</label><input name="source"></div><div><label>مسئول پیگیری</label><input name="owner"></div>
+</div><div><label>توضیحات</label><textarea name="notes"></textarea></div><div class="actions"><button class="primary">ثبت شاخص</button></div></form></div><div class="card"><h3>وضعیت شاخص‌ها</h3><div id="list-indicators"></div></div></section>
+<section class="panel" id="regulations"><div class="card"><h2>بانک مقررات و مستندات</h2><form data-key="sina_regulations" data-title="مستند مقرراتی"><div class="grid">
+<div><label>عنوان سند</label><input name="document" required></div><div><label>مرجع صادرکننده</label><input name="authority"></div><div><label>تاریخ / نسخه</label><input name="date"></div><div><label>ماده / بند / صفحه / جدول</label><input name="clause"></div><div><label>موضوع</label><input name="subject"></div><div><label>نام فایل یا نشانی محل سند</label><input name="file"></div><div><label>وضعیت بررسی</label><select name="status"><option>بررسی‌نشده</option><option>بررسی‌شده</option><option>نیازمند تطبیق</option><option>منسوخ / نامعتبر</option></select></div>
+</div><div><label>متن حکم یا خلاصه دقیق مستند</label><textarea name="text" required></textarea></div><div class="actions"><button class="primary">ثبت مستند</button></div></form></div><div class="card"><h3>فهرست مقررات</h3><div id="list-regulations"></div><p class="note">ثبت عنوان یا خلاصه سند به‌تنهایی به معنی استخراج خودکار و تأیید حقوقی آن نیست. برای محاسبات رسمی باید متن معتبر، آخرین ویرایش و بند دقیق ضابطه بررسی شود.</p></div></section>
+<section class="panel" id="reports"><div class="card"><h2>گزارش، پشتیبان و بازیابی</h2><p>برای جلوگیری از ازدست‌رفتن داده‌ها، به‌صورت دوره‌ای از اطلاعات خروجی بگیرید.</p><div class="actions"><button class="primary" id="export">دریافت فایل پشتیبان JSON</button><label class="secondary" style="padding:9px 12px;border-radius:10px;cursor:pointer">بازیابی از فایل JSON<input type="file" id="importFile" accept=".json,application/json" hidden></label></div><div class="note" style="margin-top:12px">بازیابی، اطلاعات بخش‌های موجود در فایل پشتیبان را جایگزین می‌کند. پیش از بازیابی، از وضعیت فعلی نیز پشتیبان بگیرید.</div><h3 style="margin-top:18px">گزارش خلاصه</h3><div id="reportSummary"></div></div></section>
+<section class="panel" id="help"><div class="card"><h2>راهنمای استفاده از سینا</h2>
+<h3>۱. شروع کار</h3><p>ابتدا اطلاعات مناطق و جمعیت را ثبت کنید؛ سپس واحدها، نیروی انسانی، تیم‌ها، طرح‌ها، ارجاعات، اعتبارات و شاخص‌ها را تکمیل کنید. داشبورد و گزارش‌ها بر اساس داده‌های ثبت‌شده به‌روزرسانی می‌شوند.</p>
+<h3>۲. ثبت و ویرایش</h3><p>در هر بخش فرم اختصاصی همان موضوع را تکمیل و دکمه ثبت را بزنید. رکوردهای ثبت‌شده در پایین همان بخش نمایش داده می‌شوند. حذف رکورد با دکمه حذف همان ردیف انجام می‌شود.</p>
+<h3>۳. ماشین‌حساب نیروی انسانی</h3><p>جمعیت را بر مبنای جمعیتی معتبر برای یک نیروی تمام‌وقت تقسیم کنید. این فقط یک برآورد ساده است و جایگزین جداول رسمی مبتنی بر نوع واحد، شغل، ساعات خدمت، شیفت و بار کاری نیست.</p>
+<h3>۴. پشتیبان‌گیری</h3><p>از بخش «گزارش و پشتیبان» فایل JSON بگیرید و آن را در محل امن نگهداری کنید. برای انتقال داده به دستگاه دیگر، فایل را در همان بخش بازیابی کنید.</p>
+<h3>۵. نصب روی صفحه اصلی</h3><p>در Chrome منوی سه‌نقطه را باز کنید و گزینه «Add to Home screen» یا «Install app» را انتخاب کنید. اگر این گزینه نمایش داده نشد، صفحه را یک بار با اینترنت تازه‌سازی کنید.</p>
+<h3>۶. محدودیت‌های نسخه</h3><p>این نسخه وب محلی است؛ داده‌ها در همان مرورگر ذخیره می‌شوند و بین کاربران یا دستگاه‌ها خودکار همگام نمی‌شوند. ورود اطلاعات حساس اشخاص یا بیماران توصیه نمی‌شود. برای استفاده سازمانی، سرور امن، پشتیبان مرکزی، مدیریت کاربران و ثبت رویدادها باید افزوده شود.</p>
+</div></section>
+</main></div>
+<footer>سینا | نسخه ۲ ـ ابزار کمکی مدیریت گسترش شبکه</footer>
 <script>
-const modules=[['home','داشبورد'],['population','جمعیت و مناطق'],['units','واحدهای بهداشتی'],['staff','نیروی انسانی'],['projects','طرح‌های گسترش'],['teams','تیم‌های سلامت'],['referral','نظام ارجاع'],['finance','اعتبارات و مالی'],['indicators','شاخص‌ها و پایش'],['rules','بانک مقررات'],['reports','گزارش‌ها'],['help','راهنما']];
-const keys={population:'جمعیت و مناطق',units:'واحدهای بهداشتی',staff:'نیروی انسانی',projects:'طرح‌های گسترش',teams:'تیم‌های سلامت',referral:'نظام ارجاع',finance:'اعتبارات و مالی',indicators:'شاخص‌ها و پایش',rules:'بانک مقررات'};let current='home';const $=s=>document.querySelector(s);const read=k=>JSON.parse(localStorage.getItem('sina_'+k)||'[]');const write=(k,v)=>localStorage.setItem('sina_'+k,JSON.stringify(v));
-function nav(){ $('#tabs').innerHTML=modules.map(([id,n])=>`<button class="${id===current?'active':''}" onclick="go('${id}')">${n}</button>`).join('') }
-function go(id){current=id;nav();render()}
-function render(){let v=$('#view');if(current==='home'){let total=Object.keys(keys).reduce((a,k)=>a+read(k).length,0);v.innerHTML=`<h2>نمای کلی سامانه</h2><div class="grid"><div class="card"><div class="muted">مجموع رکوردهای ثبت‌شده</div><div class="metric">${total}</div></div>${Object.entries(keys).map(([k,n])=>`<div class="card"><div class="muted">${n}</div><div class="metric">${read(k).length}</div></div>`).join('')}</div><div class="notice">اطلاعات در حافظه همین مرورگر ذخیره می‌شود. برای انتقال یا نگهداری اطلاعات، مرتباً پشتیبان JSON بگیرید.</div>`;return}
-if(current==='help'){v.innerHTML=`<div class="card"><h2>راهنمای استفاده از سینا</h2><h3>۱. شروع کار</h3><p>از نوار بالا ماژول موردنظر را انتخاب کنید. در هر بخش می‌توانید رکورد جدید ثبت کنید، رکوردها را ویرایش یا حذف کنید و اطلاعات را در جدول ببینید.</p><h3>۲. ثبت اطلاعات</h3><p>عنوان و سایر مشخصات را وارد کرده و دکمه ثبت را بزنید. فیلدهای این نسخه عمومی‌اند و می‌توانند با ضوابط مصوب سازمان شما تکمیل و تخصصی شوند.</p><h3>۳. پشتیبان‌گیری و بازیابی</h3><p>در بخش گزارش‌ها خروجی JSON تهیه کنید. برای بازیابی، فایل پشتیبان قبلی را انتخاب کنید. بازیابی، داده‌های فعلی همین مرورگر را جایگزین می‌کند.</p><h3>۴. نصب روی تلفن همراه</h3><p>پس از انتشار روی نشانی HTTPS، صفحه را در Chrome باز کنید، منوی سه‌نقطه را بزنید و «افزودن به صفحه اصلی» یا «نصب برنامه» را انتخاب کنید.</p><h3>۵. نکات مهم</h3><p>این نسخه اولیه و محلی است؛ هنوز حساب کاربری، سطح دسترسی، همگام‌سازی چندکاربره، پایگاه داده مرکزی و ثبت رویدادهای ممیزی ندارد. محاسبات قانونی نیروی انسانی تا زمان استخراج و تأیید کامل ضوابط، به‌صورت خودکار اعمال نمی‌شوند.</p></div>`;return}
-if(current==='reports'){v.innerHTML=`<div class="card"><h2>گزارش‌ها و پشتیبان‌گیری</h2><p>تمام داده‌های ثبت‌شده در این مرورگر را به فایل JSON تبدیل کنید یا از فایل پشتیبان بازیابی نمایید.</p><div class="row"><button class="btn" onclick="backup()">دریافت پشتیبان JSON</button><label class="btn alt" for="restore">بازیابی فایل</label><input id="restore" type="file" accept="application/json" class="hide" onchange="restore(this)"></div><p class="muted">توصیه: پیش از بازیابی، از داده‌های فعلی پشتیبان بگیرید.</p></div>`;return}
-let name=keys[current],data=read(current);v.innerHTML=`<div class="card"><h2>${name}</h2><p class="muted">ثبت و مدیریت اطلاعات پایه ${name}. داده‌ها در همین دستگاه ذخیره می‌شوند.</p><form id="entry" onsubmit="save(event)"><div class="formgrid"><div><label>عنوان / نام</label><input id="f_title" required placeholder="عنوان رکورد"></div><div><label>منطقه / شهرستان</label><input id="f_area" placeholder="نام منطقه"></div><div><label>تعداد / مقدار</label><input id="f_value" type="number" min="0" placeholder="عدد"></div><div><label>وضعیت</label><select id="f_status"><option>فعال</option><option>در حال بررسی</option><option>غیرفعال</option><option>نیازمند اقدام</option></select></div></div><label>توضیحات</label><textarea id="f_note" rows="2" placeholder="توضیحات تکمیلی"></textarea><input type="hidden" id="f_id"><div class="row"><button class="btn" type="submit">ذخیره اطلاعات</button><button class="btn alt" type="button" onclick="resetForm()">پاک‌کردن فرم</button></div></form></div><div class="card" style="margin-top:12px"><h3>فهرست ${name} <span class="pill">${data.length} رکورد</span></h3><div class="tablewrap"><table><thead><tr><th>عنوان</th><th>منطقه</th><th>مقدار</th><th>وضعیت</th><th>توضیحات</th><th>عملیات</th></tr></thead><tbody>${data.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.area)}</td><td>${x.value??''}</td><td>${esc(x.status)}</td><td>${esc(x.note)}</td><td><button class="btn alt" onclick="edit('${x.id}')">ویرایش</button> <button class="btn danger" onclick="del('${x.id}')">حذف</button></td></tr>`).join('')||'<tr><td colspan="6">هنوز اطلاعاتی ثبت نشده است.</td></tr>'}</tbody></table></div></div>`}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function save(e){e.preventDefault();let a=read(current),id=$('#f_id').value;let obj={id:id||String(Date.now()),title:$('#f_title').value,area:$('#f_area').value,value:$('#f_value').value,status:$('#f_status').value,note:$('#f_note').value};let i=a.findIndex(x=>x.id===id);if(i>=0)a[i]=obj;else a.unshift(obj);write(current,a);render()}
-function edit(id){let x=read(current).find(x=>x.id===id);if(!x)return;$('#f_id').value=x.id;$('#f_title').value=x.title;$('#f_area').value=x.area;$('#f_value').value=x.value;$('#f_status').value=x.status;$('#f_note').value=x.note;window.scrollTo({top:0,behavior:'smooth'})}
-function del(id){if(confirm('این رکورد حذف شود؟')){write(current,read(current).filter(x=>x.id!==id));render()}}
-function resetForm(){ $('#entry').reset();$('#f_id').value=''}
-function backup(){let o={app:'Sina Health Network',version:1,created:new Date().toISOString(),data:Object.fromEntries(Object.keys(keys).map(k=>[k,read(k)]))};let b=new Blob([JSON.stringify(o,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='sina-backup.json';a.click();URL.revokeObjectURL(u)}
-function restore(inp){let f=inp.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let o=JSON.parse(r.result);if(!o.data)throw 0;if(!confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟'))return;Object.keys(keys).forEach(k=>write(k,Array.isArray(o.data[k])?o.data[k]:[]));go('home');alert('بازیابی انجام شد.')}catch(e){alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f)}
-nav();render();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+const KEYS={population:'sina_population',units:'sina_units',staff:'sina_staff',expansion:'sina_expansion',teams:'sina_teams',referral:'sina_referral',finance:'sina_finance',indicators:'sina_indicators',regulations:'sina_regulations'};
+const titles={population:'منطقه',units:'واحد',staff:'نیروی انسانی',expansion:'طرح',teams:'تیم سلامت',referral:'ارجاع',finance:'ردیف مالی',indicators:'شاخص',regulations:'مستند'};
+function get(k){try{let v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+function put(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(v){return Number(v||0).toLocaleString('fa-IR')}
+function addRecord(form){let data=Object.fromEntries(new FormData(form).entries());data.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);data.createdAt=new Date().toISOString();let key=form.dataset.key;let a=get(key);a.push(data);put(key,a);form.reset();renderAll();alert('اطلاعات ثبت شد.')}
+document.querySelectorAll('form[data-key]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();addRecord(f)}));
+function renderList(key,id){let a=get(key),el=document.getElementById(id);if(!el)return;if(!a.length){el.innerHTML='<div class="empty">هنوز موردی ثبت نشده است.</div>';return}
+el.innerHTML=a.slice().reverse().map(r=>{let pairs=Object.entries(r).filter(([k,v])=>k!=='id'&&k!=='createdAt'&&v!=='');return `<div class="item"><strong>${esc(pairs[0]?.[1]||titles[key])}</strong><div class="small">${pairs.slice(1).map(([k,v])=>`${esc(k)}: ${esc(v)}`).join(' | ')}</div><div class="actions"><button class="danger" onclick="removeRecord('${key}','${r.id}')">حذف</button></div></div>`}).join('')}
+function removeRecord(k,id){if(!confirm('این رکورد حذف شود؟'))return;put(k,get(k).filter(x=>x.id!==id));renderAll()}
+function renderAll(){
+Object.entries(KEYS).forEach(([name,key])=>renderList(key,'list-'+name));
+let counts=Object.entries(KEYS).map(([n,k])=>[n,get(k).length]);
+document.getElementById('stats').innerHTML=counts.map(([n,c])=>`<div class="stat"><b>${fmt(c)}</b><span>${titles[n]||n}</span></div>`).join('');
+let pop=get(KEYS.population).reduce((s,r)=>s+Number(r.population||0),0),units=get(KEYS.units).length,staff=get(KEYS.staff).reduce((s,r)=>s+Number(r.present||0),0);
+document.getElementById('dashDetails').innerHTML=`جمعیت مناطق ثبت‌شده: <b>${fmt(pop)}</b> نفر &nbsp; | &nbsp; تعداد واحدها: <b>${fmt(units)}</b> &nbsp; | &nbsp; نیروی موجود ثبت‌شده: <b>${fmt(staff)}</b>`;
+let fin=get(KEYS.finance),sum=k=>fin.reduce((s,r)=>s+Number(r[k]||0),0);
+document.getElementById('financeSummary').innerHTML=`مصوب: <b>${fmt(sum('approved'))}</b> | تخصیص: <b>${fmt(sum('allocated'))}</b> | هزینه‌کرد: <b>${fmt(sum('spent'))}</b> | تعهد: <b>${fmt(sum('committed'))}</b>`;
+document.getElementById('reportSummary').innerHTML=counts.map(([n,c])=>`<div>${titles[n]}: <b>${fmt(c)}</b> مورد</div>`).join('');
+}
+document.getElementById('calculate').addEventListener('click',()=>{let p=Number(document.getElementById('calcPop').value),b=Number(document.getElementById('calcBasis').value),n=Number(document.getElementById('calcPresent').value);if(!p||!b){document.getElementById('calcResult').textContent='لطفاً جمعیت و مبنای معتبر را وارد کنید.';return}let need=Math.ceil(p/b);document.getElementById('calcResult').innerHTML=`نیروی برآوردی: <b>${fmt(need)}</b> نفر | نیروی موجود: <b>${fmt(n)}</b> نفر | کسری / مازاد: <b>${fmt(need-n)}</b> نفر`});
+document.getElementById('export').addEventListener('click',()=>{let data={app:'sina-health-network',version:2,exportedAt:new Date().toISOString(),data:{}};Object.entries(KEYS).forEach(([n,k])=>data.data[k]=get(k));let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sina-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)});
+document.getElementById('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),src=d.data||d;if(!confirm('اطلاعات بخش‌های موجود در فایل جایگزین شود؟'))return;Object.values(KEYS).forEach(k=>{if(Array.isArray(src[k]))put(k,src[k])});renderAll();alert('بازیابی انجام شد.')}catch(err){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''});
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})}));
+renderAll();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
