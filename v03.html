@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c55">
+<title>سینا | مدیریت گسترش شبکه</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f8;color:#243746;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+header{background:#123c55;color:white;padding:22px 16px}
+header h1{margin:0;font-size:23px}
+header p{margin:5px 0 0;color:#d9e8ef;font-size:13px}
+nav{display:flex;gap:7px;overflow-x:auto;background:white;padding:10px;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px #0001}
+nav button{white-space:nowrap;border:0;border-radius:8px;padding:10px 13px;background:#e8eef2;color:#234458;font-weight:bold}
+nav button.active{background:#176b83;color:white}
+main{max-width:1100px;margin:auto;padding:14px}
+section{display:none}
+section.active{display:block}
+.panel{background:white;border:1px solid #e0e7ec;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #00000008}
+h2{font-size:19px;color:#164e68;margin:0 0 12px}
+h3{font-size:16px;color:#24566c;margin:12px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd6de;border-radius:8px;background:#fff;font:inherit;font-size:14px}
+.help{display:inline-block;color:#087c9c;border:1px solid #8cc8d8;border-radius:50%;width:21px;height:21px;text-align:center;line-height:19px;font-size:12px;margin-right:5px;cursor:pointer}
+small.hint{display:block;color:#71818c;font-size:11px;margin-top:4px}
+button.primary{background:#176b83;color:white;border:0;border-radius:8px;padding:11px 18px;font:inherit;font-weight:bold;cursor:pointer;margin-top:12px}
+button.secondary{background:#e8eef2;color:#234458;border:0;border-radius:7px;padding:7px 10px;font:inherit;cursor:pointer}
+button.danger{background:#fae9e7;color:#9c3025;border:0;border-radius:7px;padding:7px 10px;font:inherit;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+th,td{padding:10px 8px;border-bottom:1px solid #e5ebef;text-align:right}
+th{background:#edf3f6;color:#244c60}
+.table-wrap{overflow-x:auto;border:1px solid #e1e8ed;border-radius:9px}
+.result{background:#eaf4f6;border-right:4px solid #27839a;padding:12px;border-radius:8px;margin-top:12px}
+.muted{color:#71818c;font-size:12px}
+.warning{background:#fff5e4;border-right:4px solid #d99a2b;padding:12px;border-radius:8px;font-size:13px}
+footer{text-align:center;background:#123c55;color:#e3edf2;padding:15px;font-size:12px;margin-top:25px}
+.stat{font-size:25px;font-weight:bold;color:#176b83}
+dialog{max-width:480px;width:90%;border:0;border-radius:12px;padding:20px;box-shadow:0 5px 30px #0003}
+dialog::backdrop{background:#0007}
+@media(max-width:600px){main{padding:9px}.panel{padding:12px}header h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+<h1>سینا | سامانه یکپارچه مدیریت گسترش شبکه</h1>
+<p>مدیریت اطلاعات مراکز، پایش نیروی انسانی و محاسبات استاندارد شبکه بهداشت و درمان</p>
+</header>
+
+<nav>
+<button class="active" data-tab="home">داشبورد</button>
+<button data-tab="centers">ثبت مراکز</button>
+<button data-tab="calculator">محاسبه نیروی انسانی</button>
+<button data-tab="records">سوابق ثبت‌شده</button>
+<button data-tab="about">راهنما و اطلاعات</button>
+</nav>
+
+<main>
+<section id="home" class="active">
+<div class="panel">
+<h2>داشبورد سامانه</h2>
+<p>به سامانه سینا خوش آمدید. اطلاعات مراکز را ثبت کنید و برای برآورد اولیه نیروی انسانی از محاسبه‌گر استفاده کنید.</p>
+<div class="grid">
+<div class="panel"><div class="muted">تعداد مراکز ثبت‌شده</div><div class="stat" id="centerCount">۰</div></div>
+<div class="panel"><div class="muted">آخرین محاسبه</div><div class="stat" id="calcCount">۰</div></div>
+</div>
+<div class="warning">این نسخه، نسخه اولیه مستقل و آزمایشی است. اطلاعات در حافظه همین مرورگر ذخیره می‌شود و هنوز به پایگاه داده مرکزی یا حساب کاربران متصل نیست.</div>
+</div>
+</section>
+
+<section id="centers">
+<div class="panel">
+<h2>ثبت مشخصات مرکز</h2>
+<div class="grid">
+<div>
+<label>نام مرکز <span class="help" onclick="help('نام مرکز','نام رسمی مرکز را مطابق عنوان ثبت‌شده در شبکه وارد کنید. مثال: مرکز خدمات جامع سلامت امام رضا.')">؟</span></label>
+<input id="cName" placeholder="نام مرکز">
+</div>
+<div>
+<label>نوع مرکز <span class="help" onclick="help('نوع مرکز','نوع ساختاری مرکز را انتخاب کنید. این انتخاب در تحلیل و محاسبات بعدی کاربرد دارد.')">؟</span></label>
+<select id="cType">
+<option value="مرکز جامع سلامت روستایی">مرکز جامع سلامت روستایی</option>
+<option value="مرکز خدمات جامع سلامت شهری">مرکز خدمات جامع سلامت شهری</option>
+<option value="مرکز شهری ـ روستایی">مرکز شهری ـ روستایی</option>
+<option value="پایگاه سلامت">پایگاه سلامت</option>
+<option value="خانه بهداشت">خانه بهداشت</option>
+<option value="مرکز شبانه‌روزی">مرکز شبانه‌روزی</option>
+</select>
+</div>
+<div>
+<label>جمعیت تحت پوشش <span class="help" onclick="help('جمعیت تحت پوشش','آخرین جمعیت معتبر تحت پوشش مرکز را به نفر وارد کنید. منبع می‌تواند آخرین آمار مصوب یا سامانه رسمی جمعیت باشد. فقط عدد وارد شود.')">؟</span></label>
+<input id="cPop" type="number" min="0" placeholder="مثلاً ۴۰۰۰">
+</div>
+<div>
+<label>شهرستان / منطقه <span class="help" onclick="help('شهرستان یا منطقه','نام شهرستان یا محدوده جغرافیایی مرکز را وارد کنید تا امکان تفکیک و گزارش‌گیری فراهم شود.')">؟</span></label>
+<input id="cArea" placeholder="نام شهرستان یا منطقه">
+</div>
+</div>
+<button class="primary" onclick="saveCenter()">ثبت مرکز</button>
+</div>
+</section>
+
+<section id="calculator">
+<div class="panel">
+<h2>محاسبه‌گر اولیه نیروی انسانی</h2>
+<p class="muted">محاسبات زیر فقط برای قواعدی است که در این نسخه به‌صورت اولیه تعریف شده‌اند. شرایط خاص، نیروهای مشترک و پوشش شیفت باید جداگانه بررسی شوند.</p>
+<div class="grid">
+<div>
+<label>نوع مرکز <span class="help" onclick="help('نوع مرکز','نوع مرکز را انتخاب کنید. ضوابط نیروی انسانی در مراکز شهری و روستایی یکسان نیست.')">؟</span></label>
+<select id="fType">
+<option value="rural">مرکز جامع سلامت روستایی</option>
+<option value="urban">مرکز خدمات جامع سلامت شهری</option>
+</select>
+</div>
+<div>
+<label>جمعیت تحت پوشش (نفر) <span class="help" onclick="help('جمعیت تحت پوشش','جمعیت مبنای محاسبه را به نفر وارد کنید. در برنامه پزشکی خانواده، جمعیت فعال و جمعیت کل ممکن است متفاوت باشد؛ مبنای هر ضابطه باید کنترل شود.')">؟</span></label>
+<input id="fPop" type="number" min="0" placeholder="مثلاً ۸۰۰۰">
+</div>
+<div>
+<label>نام محدوده / مرکز</label>
+<input id="fName" placeholder="اختیاری">
+</div>
+</div>
+<button class="primary" onclick="calculate()">محاسبه نیروی استاندارد</button>
+<div id="calcResult"></div>
+</div>
+<div class="panel">
+<h3>توضیح روش محاسبه</h3>
+<p class="muted">در محاسبات افزایشی، مقدار پایه و آستانه افزایش نیرو از یکدیگر تفکیک شده‌اند. این خروجی جایگزین بررسی متن کامل دستورالعمل، تبصره‌ها، شرایط دسترسی و مصوبات معتبر نیست.</p>
+</div>
+</section>
+
+<section id="records">
+<div class="panel">
+<h2>سوابق ثبت‌شده مراکز</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>ردیف</th><th>نام مرکز</th><th>نوع مرکز</th><th>جمعیت</th><th>منطقه</th><th>عملیات</th></tr></thead>
+<tbody id="centerRows"><tr><td colspan="6">هنوز مرکزی ثبت نشده است.</td></tr></tbody>
+</table>
+</div>
+</div>
+<div class="panel">
+<h2>سوابق محاسبات</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>تاریخ</th><th>مرکز</th><th>نوع</th><th>جمعیت</th><th>خلاصه نتیجه</th></tr></thead>
+<tbody id="calcRows"><tr><td colspan="5">هنوز محاسبه‌ای ثبت نشده است.</td></tr></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="panel">
+<h2>راهنمای استفاده</h2>
+<h3>۱. ثبت مرکز</h3>
+<p>در بخش ثبت مراکز، نام، نوع، جمعیت و منطقه را وارد و ثبت کنید.</p>
+<h3>۲. محاسبه نیروی انسانی</h3>
+<p>نوع مرکز و جمعیت را انتخاب کنید. سامانه تعداد پایه نیروهای تعریف‌شده را محاسبه می‌کند.</p>
+<h3>۳. سوابق</h3>
+<p>اطلاعات ثبت‌شده در همین مرورگر قابل مشاهده است. با پاک شدن داده‌های مرورگر ممکن است اطلاعات از بین برود؛ از نسخه پشتیبان استفاده کنید.</p>
+<div class="warning">تعارض ضوابط، استثناها، نیروهای مشترک و تعداد پست‌های سازمانی مصوب هنوز در این نسخه به‌طور کامل پیاده‌سازی نشده‌اند. برای تصمیم اداری، متن سند معتبر و آخرین ابلاغیه باید بررسی شود.</div>
+<button class="primary" onclick="backup()">دریافت نسخه پشتیبان اطلاعات</button>
+<button class="secondary" onclick="document.getElementById('restoreFile').click()">بازیابی نسخه پشتیبان</button>
+<input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restore(event)">
+</div>
+</section>
+</main>
+
+<dialog id="helpDialog">
+<h3 id="helpTitle"></h3>
+<p id="helpText"></p>
+<button class="primary" onclick="document.getElementById('helpDialog').close()">متوجه شدم</button>
+</dialog>
+
+<footer>
+تهیه‌کننده: حجت‌الله قنبریان<br>
+نسخه ۰۳ | تاریخ آخرین ویرایش: ۱۴۰۵/۰۹/۲۲
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let centers=JSON.parse(localStorage.getItem('sina03_centers')||'[]');
+let calculations=JSON.parse(localStorage.getItem('sina03_calculations')||'[]');
+
+document.querySelectorAll('nav button').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+  btn.classList.add('active');
+  $(btn.dataset.tab).classList.add('active');
+ });
+});
+
+function help(title,text){
+ $('helpTitle').textContent=title;
+ $('helpText').textContent=text;
+ $('helpDialog').showModal();
+}
+function persist(){
+ localStorage.setItem('sina03_centers',JSON.stringify(centers));
+ localStorage.setItem('sina03_calculations',JSON.stringify(calculations));
+ render();
+}
+function saveCenter(){
+ const name=$('cName').value.trim(),pop=Number($('cPop').value);
+ if(!name){alert('نام مرکز را وارد کنید.');return}
+ if(!Number.isFinite(pop)||pop<0){alert('جمعیت معتبر وارد کنید.');return}
+ centers.push({id:Date.now(),name,type:$('cType').value,pop,area:$('cArea').value.trim()});
+ $('cName').value='';$('cPop').value='';$('cArea').value='';
+ persist();alert('مرکز ثبت شد.');
+}
+function render(){
+ $('centerCount').textContent=centers.length;
+ $('calcCount').textContent=calculations.length;
+ $('centerRows').innerHTML=centers.length?centers.map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c.name)}</td><td>${esc(c.type)}</td><td>${c.pop.toLocaleString('fa-IR')}</td><td>${esc(c.area||'—')}</td><td><button class="danger" onclick="deleteCenter(${c.id})">حذف</button></td></tr>`).join(''):'<tr><td colspan="6">هنوز مرکزی ثبت نشده است.</td></tr>';
+ $('calcRows').innerHTML=calculations.length?calculations.slice().reverse().map(c=>`<tr><td>${esc(c.date)}</td><td>${esc(c.name)}</td><td>${esc(c.type)}</td><td>${Number(c.pop).toLocaleString('fa-IR')}</td><td>${esc(c.summary)}</td></tr>`).join(''):'<tr><td colspan="5">هنوز محاسبه‌ای ثبت نشده است.</td></tr>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function extra(pop,base,step){
+ if(pop<=base)return 1;
+ return 1+Math.ceil((pop-base)/step);
+}
+function calculate(){
+ const pop=Number($('fPop').value),type=$('fType').value,name=$('fName').value.trim()||'بدون نام';
+ if(!Number.isFinite(pop)||pop<=0){alert('جمعیت معتبر و بیشتر از صفر وارد کنید.');return}
+ let rows=[];
+ if(type==='rural'){
+  rows=[
+   ['پزشک عمومی',extra(pop,4000,2000),'یک پزشک به‌ازای ۴۰۰۰ نفر؛ افزایش بعدی با ۵۰٪ جمعیت پایه'],
+   ['ماما',extra(pop,4000,2000),'یک ماما تا ۴۰۰۰ نفر؛ افزایش بعدی با ۵۰٪ جمعیت پایه'],
+   ['پرستار / بهیار',extra(pop,8000,4000),'یک نفر تا ۸۰۰۰ نفر؛ افزایش بعدی با ۵۰٪ جمعیت پایه']
+  ];
+ }else{
+  rows=[
+   ['پزشک مسئول فنی',1,'یک نفر مسئول فنی مرکز؛ سایر نیازها تابع ضوابط و شرایط مرکز است.'],
+   ['ماما',extra(pop,40000,20000),'یک نفر تا ۴۰ هزار نفر؛ افزایش بعدی با ۵۰٪ جمعیت پایه'],
+   ['دندانپزشک',Math.ceil(pop/40000),'یک نفر به‌ازای ۴۰ هزار نفر طبق استاندارد شبکه ۱۴۰۴'],
+   ['مراقب سلامت دهان',Math.ceil(pop/40000),'یک نفر به‌ازای ۴۰ هزار نفر طبق استاندارد شبکه ۱۴۰۴'],
+   ['سلامت روان',extra(pop,20000,10000),'یک نفر به‌ازای ۲۰ هزار نفر؛ افزایش بعدی با ۵۰٪ جمعیت پایه'],
+   ['کارشناس تغذیه',extra(pop,20000,10000),'یک نفر به‌ازای ۲۰ هزار نفر؛ افزایش بعدی با ۵۰٪ جمعیت پایه'],
+   ['ناظر بیماری‌ها',extra(pop,20000,10000),'یک نفر به‌ازای ۲۰ هزار نفر؛ افزایش بعدی با ۵۰٪ جمعیت پایه']
+  ];
+ }
+ const summary=rows.map(r=>r[0]+': '+r[1]).join('، ');
+ $('calcResult').innerHTML=`<div class="result"><h3>نتیجه برآورد برای ${esc(name)}</h3><div class="table-wrap"><table><thead><tr><th>عنوان شغلی</th><th>تعداد برآوردی</th><th>مبنای محاسبه</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td><strong>${r[1].toLocaleString('fa-IR')}</strong></td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div><p class="muted">جمعیت مبنا: ${pop.toLocaleString('fa-IR')} نفر</p></div><div class="warning">این خروجی برآورد اولیه است. نیروهای مشترک، حد نصاب دسترسی، نوع برنامه، جمعیت فعال، شرایط شبانه‌روزی و استثناهای سندی در این محاسبه لحاظ نشده‌اند. پیش از استفاده اداری، ضابطه و نسخه سند کنترل شود.</div>`;
+ calculations.push({date:new Date().toLocaleDateString('fa-IR'),name,type:type==='rural'?'مرکز روستایی':'مرکز شهری',pop,summary});
+ persist();
+}
+function deleteCenter(id){
+ if(!confirm('این مرکز حذف شود؟'))return;
+ centers=centers.filter(c=>c.id!==id);persist();
+}
+function backup(){
+ const data={version:'03',centers,calculations};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sina-backup-v03.json';a.click();URL.revokeObjectURL(a.href);
+}
+function restore(event){
+ const file=event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!Array.isArray(data.centers)||!Array.isArray(data.calculations))throw new Error();
+   centers=data.centers;calculations=data.calculations;persist();alert('اطلاعات بازیابی شد.');
+  }catch(e){alert('فایل پشتیبان معتبر نیست.')}
+ };
+ reader.readAsText(file);
+}
+render();
+</script>
+</body>
+</html>
